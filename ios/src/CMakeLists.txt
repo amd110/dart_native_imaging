@@ -1,4 +1,19 @@
 cmake_minimum_required(VERSION 3.6)
+# ========== Android 16KB page size support ==========
+if(ANDROID)
+    message(STATUS "Configuring for Android with 16KB page size support")
+
+    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-z,max-page-size=16384")
+
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wa,--noexecstack")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wa,--noexecstack")
+
+    if(NOT ANDROID_ABI)
+        set(ANDROID_ABI "arm64-v8a")
+    endif()
+endif()
+# ========== End Android support ==========
 project(Imaging)
 include(CMakeDependentOption)
 

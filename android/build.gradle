@@ -27,9 +27,19 @@ apply plugin: 'kotlin-android'
 android {
     compileSdk 34
     namespace 'com.example.native_imaging'
+    // 设置 NDK 版本以支持 16KB 页面
+    ndkVersion "27.0.12077973"
     defaultConfig {
         targetSdkVersion 34
         minSdkVersion 21
+
+        externalNativeBuild {
+            // 为了支持使用 Android NDK 版本 r27 及更高版本编译 16 KB 对齐的共享库，您需要按如下方式更新 build.gradle.kts
+            cmake {
+                // Passes optional arguments to CMake.
+                arguments "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON"
+            }
+        }
     }
 
     sourceSets {
