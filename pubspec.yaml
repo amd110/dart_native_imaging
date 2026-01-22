@@ -1,11 +1,10 @@
 # Copyright (c) 2020 Famedly GmbH
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-name: native_imaging
-version: 0.2.0
+name: native_imaging_plugin
+version: 0.2.2
 description: Dart bindings for Imaging from Pillow with jpeg and blurhash encoders
-homepage: https://github.com/famedly/dart_native_imaging
-repository: https://github.com/famedly/dart_native_imaging/issues
+repository: https://github.com/amd110/dart_native_imaging
 
 environment:
   sdk: ">=2.16.0 <4.0.0"
